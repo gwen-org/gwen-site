@@ -145,7 +145,7 @@ function Typed({ title, outline, on, speed, sound }) {
     <>
       {a}
       {n > title.length && <span className="out">{b}</span>}
-      {on && n < total && <span className="st-cursor" aria-hidden="true"></span>}
+      {on && n < total && <span className="sx-cursor" aria-hidden="true"></span>}
     </>
   )
 }
@@ -153,14 +153,14 @@ function Typed({ title, outline, on, speed, sound }) {
 const Seg = ({ nome, value, onChange, options }) => (
   <label>
     {nome}
-    <span className="stp-seg">
+    <span className="sxp-seg">
       {options.map(([v, t]) => <button type="button" key={String(v)} className={value === v ? 'on' : ''} onClick={() => onChange(v)}>{t}</button>)}
     </span>
   </label>
 )
 const Slider = ({ nome, value, onChange, min, max, step = 1, unit = '' }) => (
   <label>
-    <span className="stp-row"><span>{nome}</span><span>{value}{unit}</span></span>
+    <span className="sxp-row"><span>{nome}</span><span>{value}{unit}</span></span>
     <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
   </label>
 )
@@ -204,40 +204,40 @@ export default function Status({ release, kind = 'nf' }) {
   return (
     <>
       <Nav release={release} />
-      <main className={l.round ? 'st-round' : ''}>
-        <section className={`st${l.mid === 'light' ? ' light' : ''}`} key={replay} style={{ minHeight: `${l.midH}vh`, paddingTop: l.padTop, paddingBottom: l.padBot + (l.round ? 50 : 0) }}>
-          <div className="st-bg" aria-hidden="true">
+      <main className={l.round ? 'sx-round' : ''}>
+        <section className={`sx${l.mid === 'light' ? ' light' : ''}`} key={replay} style={{ minHeight: `${l.midH}vh`, paddingTop: l.padTop, paddingBottom: l.padBot + (l.round ? 50 : 0) }}>
+          <div className="sx-bg" aria-hidden="true">
             {l.pattern !== 'none' && (
               <div key={l.patPos} style={{ position: 'absolute', color: 'var(--bone)', opacity: l.patI / 100 * 0.5, ...patBox(l.patPos) }}>
                 <div style={{ position: 'absolute', inset: 0, transform: `scale(${l.patS / 100})` }}><Pattern kind={l.pattern} /></div>
               </div>
             )}
-            {l.luz > 0 && <div className="st-luz" style={{ background: `radial-gradient(ellipse 60% 50% at 50% 40%, rgba(237,235,231,${l.luz / 100 * 0.16}), transparent 70%)` }} />}
-            {l.grid > 0 && <div className="st-grid" style={{ opacity: l.grid / 100 * 0.12 }} />}
+            {l.luz > 0 && <div className="sx-luz" style={{ background: `radial-gradient(ellipse 60% 50% at 50% 40%, rgba(237,235,231,${l.luz / 100 * 0.16}), transparent 70%)` }} />}
+            {l.grid > 0 && <div className="sx-grid" style={{ opacity: l.grid / 100 * 0.12 }} />}
             {l.num === 'behind' && (
-              <div className="st-num" style={{ transform: `translateY(${l.numY}px)` }}>
+              <div className="sx-num" style={{ transform: `translateY(${l.numY}px)` }}>
                 <span style={{ fontSize: `calc(clamp(160px, min(42vw, 58vh), 560px) * ${l.numS / 100})`, ...inkStyle }}>{shown}</span>
               </div>
             )}
           </div>
 
-          <div className="st-in" style={{ zoom: l.zoom / 100, transform: `translateY(${l.contentY}px)` }}>
+          <div className="sx-in" style={{ zoom: l.zoom / 100, transform: `translateY(${l.contentY}px)` }}>
             {l.num === 'big' && (
-              <p className="st-big" style={{ fontSize: `calc(clamp(110px, 17vw, 240px) * ${l.numS / 100})`, transform: `translateY(${l.numY}px)`, color: 'var(--bone)' }}>{shown}</p>
+              <p className="sx-big" style={{ fontSize: `calc(clamp(110px, 17vw, 240px) * ${l.numS / 100})`, transform: `translateY(${l.numY}px)`, color: 'var(--bone)' }}>{shown}</p>
             )}
-            <h1 className="st-title" style={{ fontSize: titleSize }}>
+            <h1 className="sx-title" style={{ fontSize: titleSize }}>
               <Typed title={title} outline={outline} on={l.typing} speed={l.typeSpeed} sound={l.typing && l.typeSound} />
             </h1>
-            {text && <p className="st-text" style={{ fontSize: l.textSize, maxWidth: l.textWidth }}>{text}</p>}
-            {kind === 'nuvem' && l.num === 'none' && <p className="st-code">último erro <b>{code}</b></p>}
-            <div className="st-btns">
+            {text && <p className="sx-text" style={{ fontSize: l.textSize, maxWidth: l.textWidth }}>{text}</p>}
+            {kind === 'nuvem' && l.num === 'none' && <p className="sx-code">último erro <b>{code}</b></p>}
+            <div className="sx-btns">
               <a href="/" className={`btn ${l.mid === 'light' ? 'btn-ink' : 'btn-solid'}`} style={btnStyle}><i className="ph-bold ph-house"></i>Voltar ao início</a>
               {kind === 'nuvem' && <a href="/contato?assunto=problema" className={`btn ${l.mid === 'light' ? 'btn-line-ink' : 'btn-ghost'}`} style={btnStyle}><i className="ph ph-chat-circle-text"></i>Relatar este erro</a>}
             </div>
-            {kind === 'nf' && <a className="st-link" href="/contato?assunto=problema"><i className="ph ph-arrow-square-out"></i>Relatar este erro</a>}
+            {kind === 'nf' && <a className="sx-link" href="/contato?assunto=problema"><i className="ph ph-arrow-square-out"></i>Relatar este erro</a>}
           </div>
           {l.arrow && (
-            <a href="#baixo" className="hero-arrow st-arrow" aria-label="Rolar para baixo" onClick={(e) => { e.preventDefault(); scrollTo({ top: e.currentTarget.closest('.st').offsetHeight - 60, behavior: 'smooth' }) }}>
+            <a href="#baixo" className="hero-arrow sx-arrow" aria-label="Rolar para baixo" onClick={(e) => { e.preventDefault(); scrollTo({ top: e.currentTarget.closest('.sx').offsetHeight - 60, behavior: 'smooth' }) }}>
               <i className="ph ph-arrow-down"></i>
             </a>
           )}
@@ -249,16 +249,16 @@ export default function Status({ release, kind = 'nf' }) {
       <ToTop />
 
       {SHOW_AB && (
-        <aside className={`stp${open ? '' : ' closed'}`}>
-          <button type="button" className="stp-tog" onClick={() => setOpen(!open)} aria-label={open ? 'Recolher testes' : 'Abrir testes'}><i className={`ph ${open ? 'ph-caret-right' : 'ph-flask'}`}></i></button>
-          <div className="stp-in">
+        <aside className={`sxp${open ? '' : ' closed'}`}>
+          <button type="button" className="sxp-tog" onClick={() => setOpen(!open)} aria-label={open ? 'Recolher testes' : 'Abrir testes'}><i className={`ph ${open ? 'ph-caret-right' : 'ph-flask'}`}></i></button>
+          <div className="sxp-in">
             <h6>página</h6>
-            <div className="stp-seg">
+            <div className="sxp-seg">
               <button type="button" className={kind === 'nf' ? 'on' : ''} onClick={() => { location.href = '/404?ab' }}>404</button>
               <button type="button" className={kind === 'nuvem' ? 'on' : ''} onClick={() => { location.href = '/status/nuvem?ab' }}>nuvem fora do ar</button>
             </div>
-            <div className="stp-seg"><button type="button" onClick={() => { location.href = '/preview-nuvem?ab' }}>← Novas 1 a 4 (como no app)</button></div>
-            <div className="stp-seg"><button type="button" onClick={() => setReplay((v) => v + 1)}>Repetir animações</button><button type="button" onClick={() => setLook(initial)}>Voltar ao padrão</button></div>
+            <div className="sxp-seg"><button type="button" onClick={() => { location.href = '/preview-nuvem?ab' }}>← Novas 1 a 4 (como no app)</button></div>
+            <div className="sxp-seg"><button type="button" onClick={() => setReplay((v) => v + 1)}>Repetir animações</button><button type="button" onClick={() => setLook(initial)}>Voltar ao padrão</button></div>
 
             <h6>número</h6>
             <Seg nome="posição" value={l.num} onChange={set('num')} options={[['behind', 'Gigante atrás'], ['big', 'Grande em cima'], ['none', 'Sem número']]} />
