@@ -1,0 +1,36 @@
+/* Tela de prévia vinda do app (Novas 1 a 4). Tudo fica dentro de .gwen-app para não mexer no estilo do site. */
+.gwen-app{
+  --c-void:#0A0A0B; --c-surface:#121214; --c-surface-alt:#19191C; --c-phosphor:#9A9AA3; --c-ember:#FFFFFF;
+  --c-bone:#EDEBE7; --c-muted:#77777F; --c-rule:#26262A; --c-rule-light:#34343A; --c-on-phosphor:#0A0A0B; --c-on-ember:#0A0A0B;
+  --c-phosphor-8:color-mix(in srgb,var(--c-phosphor) 8%,transparent);
+  --c-ember-20:color-mix(in srgb,var(--c-ember) 20%,transparent);
+  --radius:12px; --radius-sm:8px; --ease-out:cubic-bezier(.16,1,.3,1);
+  /* os nomes que o Tailwind do site lê passam a seguir os tokens do app */
+  --void:var(--c-void); --surface:var(--c-surface); --bone:var(--c-bone); --muted:var(--c-muted); --rule:var(--c-rule);
+  background:var(--c-void); color:var(--c-bone); font-family:var(--f-body); font-size:13px; -webkit-font-smoothing:antialiased; user-select:none;
+}
+.gwen-app button{font-family:inherit;cursor:pointer}
+.gwen-app input,.gwen-app textarea,.gwen-app select{user-select:text}
+.gwen-app .mono{font-family:var(--f-mono)}
+.gwen-app .blink{animation:gwblink 1s step-end infinite}
+@keyframes gwblink{50%{opacity:0}}
+.gwen-app .anim-fade{animation:gwfade .4s ease both}
+.gwen-app .anim-rise{animation:gwrise .5s var(--ease-out) both}
+@keyframes gwfade{from{opacity:0}to{opacity:1}}
+@keyframes gwrise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gwen-app .card{background:var(--c-surface);border:1px solid var(--c-rule);border-radius:var(--radius)}
+
+/* botões do app (no app são .btn; aqui .gbtn para não bater com os botões do site) */
+.gwen-app .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:30px;padding:0 12px;border-radius:var(--radius-sm);font-family:var(--f-body);font-weight:600;font-size:12.5px;border:1px solid transparent;transition:transform .15s var(--ease-out),background .2s,border-color .2s,color .2s,opacity .2s;white-space:nowrap}
+.gwen-app .gbtn:active{transform:translateY(1px)}
+.gwen-app .gbtn:disabled{opacity:.45;cursor:not-allowed}
+.gwen-app .gbtn-primary{background:var(--c-ember);color:var(--c-on-ember)}
+.gwen-app .gbtn-primary:hover:not(:disabled){box-shadow:0 6px 20px var(--c-ember-20)}
+.gwen-app .gbtn-accent{background:var(--c-phosphor);color:var(--c-on-phosphor)}
+.gwen-app .gbtn-ghost{background:transparent;color:var(--c-bone);border-color:var(--c-rule)}
+.gwen-app .gbtn-ghost:hover:not(:disabled){border-color:var(--c-phosphor);color:var(--c-phosphor)}
+.gwen-app .gbtn-quiet{background:transparent;color:var(--c-muted);padding:0 8px}
+.gwen-app .gbtn-quiet:hover:not(:disabled){color:var(--c-bone);background:var(--c-phosphor-8)}
+.gwen-app .gbtn-sm{height:26px;padding:0 9px;font-size:12px;gap:6px}
+.gwen-app .gbtn-xs{height:22px;padding:0 6px;font-size:11px}
+.gwen-app .gbtn-lg{height:40px;padding:0 18px;font-size:13.5px}

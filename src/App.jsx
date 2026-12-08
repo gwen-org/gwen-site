@@ -21,6 +21,8 @@ import Duvidas from './sections/Duvidas'
 import Final from './sections/Final'
 import Novidades from './pages/Novidades'
 import Historia from './pages/Historia'
+import Status from './pages/Status'
+import AppPreview from './app-preview/AppPreview'
 import ToTop from './components/ToTop'
 import ContatoPage from './pages/Contato'
 import { useRelease } from './lib/release'
@@ -125,11 +127,13 @@ function Landing({ release }) {
 export default function App() {
   const release = useRelease()
   const page = location.pathname.replace(/\/+$/, '') || '/'
+  // qualquer endereço que não existe cai na página 404; /status/nuvem é o aviso de nuvem fora do ar
+  const conhecida = ['/', '/index.html', '/novidades', '/historia', '/contato', '/status/nuvem', '/404', '/preview-nuvem'].includes(page)
   return (
     <>
       <div className="grain" aria-hidden="true"></div>
       <Defs />
-      {page === '/novidades' ? <Novidades release={release} /> : page === '/historia' ? <Historia release={release} /> : page === '/contato' ? <ContatoPage release={release} /> : <Landing release={release} />}
+      {page === '/novidades' ? <Novidades release={release} /> : page === '/historia' ? <Historia release={release} /> : page === '/contato' ? <ContatoPage release={release} /> : page === '/preview-nuvem' && params.has('ab') ? <AppPreview /> : page === '/status/nuvem' ? <Status release={release} kind="nuvem" /> : !conhecida || page === '/404' ? <Status release={release} kind="nf" /> : <Landing release={release} />}
     </>
   )
 }
