@@ -1,0 +1,16 @@
+name: deploy-site
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refazer o build do site
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK não configurado"; exit 0; fi
+          curl -fsS -X POST "$HOOK"
