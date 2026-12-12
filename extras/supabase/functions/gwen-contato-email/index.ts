@@ -7,7 +7,7 @@
 //   GMAIL_USER          Gmail que ENVIA os e-mails (pode ser uma conta só da G.W.E.N., com o logo de foto)
 //   GMAIL_APP_PASSWORD  senha de app do Google desse Gmail (16 letras)
 //   CONTATO_PARA        opcional: onde VOCÊ recebe os avisos. Sem ele, os avisos vão para o GMAIL_USER
-//   SITE_URL            opcional: endereço do site, para o logo e os links (padrão https://gwenapp.vercel.app)
+//   SITE_URL            opcional: endereço do site, para o logo e os links (padrão https://www.gwen.com.br)
 // O Supabase só libera a porta 465 para SMTP, por isso ela está fixa aqui.
 // SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem em toda Edge Function.
 
@@ -16,7 +16,7 @@ import nodemailer from 'npm:nodemailer@6'
 
 const USER = Deno.env.get('GMAIL_USER')!
 const PARA = Deno.env.get('CONTATO_PARA') || USER
-const SITE = (Deno.env.get('SITE_URL') || 'https://gwenapp.vercel.app').replace(/\/$/, '')
+const SITE = (Deno.env.get('SITE_URL') || 'https://www.gwen.com.br').replace(/\/$/, '')
 const REF = (Deno.env.get('SUPABASE_URL') || '').replace('https://', '').split('.')[0]
 
 const ASSUNTOS: Record<string, string> = {

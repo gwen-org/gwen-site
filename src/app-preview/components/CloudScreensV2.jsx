@@ -6,7 +6,7 @@ import { useCloudStatus } from '../lib/cloudStatus';
 import { OUTBOX_EVENT, pendingCount } from '../lib/outbox';
 import { openLink } from '../lib/native';
 
-const REPORT_URL = 'https://gwenapp.vercel.app/contato?assunto=problema';
+const REPORT_URL = 'https://www.gwen.com.br/contato?assunto=problema';
 
 /** Com contraste forte, o botão claro ganha uma borda que se vê sobre o fundo escuro */
 const ghostStyle = (look) => ({
