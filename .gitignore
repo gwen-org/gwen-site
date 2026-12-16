@@ -3,7 +3,7 @@ dist
 .env
 *.log
 
-# yarn 4: guarda só o executável, o resto é cache local
+# yarn 4: keeps only the executable, the rest is local cache
 .yarn/*
 !.yarn/releases
 .pnp.*
